@@ -1,0 +1,8 @@
+Django>=6.1,<6.2
+django-content-editor>=9,<10
+django-prose-editor[sanitize]>=0.26,<0.27
+django-js-asset>=4,<5
+nh3>=0.3,<0.4
+Pillow>=11,<13
+Pygments>=2.19,<3
+jsonschema>=4,<5

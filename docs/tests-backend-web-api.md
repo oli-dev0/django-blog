@@ -1,5 +1,67 @@
 # Blog Backend And Web Tests
 
+## Disposable single-site host
+
+```bash
+python -m pip install -r examples/host_integration/requirements.txt
+python -m unittest tests.test_host_integration
+```
+
+`test_host_integration.py` runs Django `startproject` in a temporary directory,
+copies `blog/` to `apps/blog/`, copies the actual host snippets, and runs checks,
+migrations, static collection, migration-drift checking, and Django tests. It
+removes the project on exit. It neither imports nor needs a private checkout.
+`host_cases.py` is loaded inside that project, not directly from this checkout.
+
+The primary run covers ordinary Admin add/change/list/preview/import pages,
+anonymous and unprivileged staff denial, private draft visibility, a real v2
+JSON import with generated images, image validation/renditions, list/detail,
+search, category/author archives, pagination, RSS, sitemap, canonical URLs,
+JSON-LD, unknown-host rejection, custom-template selection, configured internal
+links and legacy registry behavior. Storage cases cover siblings, equality,
+nesting in either direction, symlink overlap, runtime refusal, no storage URL,
+and a known private file returning 404 through the development public media route.
+
+It also runs the existing `test_import_staging` and mocked `test_embed_sharing`
+cases. Existing `test_import_media` and `test_images` run separately with the
+same single-site adapter configured to their historical `product_site` and
+`personal_site` slugs; they do not need extra host routes or shells. One existing
+row-lock concurrency test skips on SQLite and requires PostgreSQL.
+
+Verified dependency resolution: Python 3.13, Django 6.1.1, Content Editor 9.0.2,
+Prose Editor 0.26.0, JS Asset 4.1.0, NH3 0.3.7, Pillow 12.3.0, Pygments 2.21.0,
+and jsonschema 4.26.0. Other combinations in the requirement ranges have not
+been exhaustively tested. Vanta is absent from the harness.
+
+## Browser verification
+
+The temporary host was also exercised with headless Chrome at 390px and 1280px:
+keyboard access to the skip link and read-mode exit, light/dark controls, search
+filtering, image viewer open/close, sharing fallback with copy-link confirmation,
+and read mode. The ordinary Admin login and initialized rich-text editor also
+passed without JavaScript errors. Both widths
+had no horizontal overflow or reader-page console errors. Screenshots were
+inspected; the existing layout and styling were preserved. The sole presentation
+fix is an overridable empty favicon declaration, preventing the browser's missing
+`/favicon.ico` request. Override the `favicon` template block to supply a real icon.
+
+These are browser verification results, not a committed cross-browser suite.
+Native mobile sharing and live provider embeds still require device/provider
+verification. Automated embed tests mock external providers and make no real
+provider requests. The reference host is disposable; it is not a demo server to
+deploy or run with production data.
+
+## Standalone and fuller-host tests
+
+`python -m unittest tests.test_reference_frontend_assets` requires no Django
+settings. `tests/test_embed_sharing_javascript.py` uses Django static-file finders and
+runs inside the harness; it checks script contracts, not a browser. Other files may import Django models or depend on
+site-owned assets; they are not all runnable with the minimal host. In particular,
+`site_settings.py` consumers, `test_reference_frontend.py`, Admin namespace,
+multi-site view/filter/search/sitemap tests, and custom-shell styling tests need
+host fixtures/routes/templates/assets beyond this single-site example. Do not
+interpret the minimal harness as a pass of that entire historical suite.
+
 Reference frontend coverage is kept in the extracted showcase test package:
 
 - `tests/test_reference_frontend.py`: opt-in template selection, list/detail
@@ -9,11 +71,12 @@ Reference frontend coverage is kept in the extracted showcase test package:
   references, font paths, neutral branding, progressive-enhancement assets,
   and safe theme initialization.
 
-The request/response tests require a compatible host project and its Django
-settings. Run `collectstatic --noinput` first when the host uses
+The older reference request/response tests require a compatible multi-site host
+project and its Django settings. Run `collectstatic --noinput` first when the host uses
 manifest-backed static storage.
 
-Focused coverage is under `tests/blog/`:
+The remaining extracted coverage is under `tests/` (copy to `tests/blog/` only
+when integrating into a fuller host):
 
 - `test_models.py`: author profiles and stable unique slugs, required categories,
   publication/canonical constraints, site-scoped Blog taxonomy assignments and

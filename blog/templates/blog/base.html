@@ -3,6 +3,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  {% block favicon %}<link rel="icon" href="data:,">{% endblock %}
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}{{ site_name }} Blog{% endblock %}</title>
   <meta property="og:site_name" content="{{ site_name }}">

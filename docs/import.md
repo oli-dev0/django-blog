@@ -223,15 +223,18 @@ forms remain the complete fallback.
 
 ## Tests
 
-Focused coverage lives in:
+Focused import coverage lives in the copied showcase as:
 
-- `tests/blog/test_import_contract.py`
-- `tests/blog/test_import_forms.py`
-- `tests/blog/test_import_validation.py`
-- `tests/blog/test_import_staging.py`
-- `tests/blog/test_import_creation.py`
-- `tests/blog/test_import_media.py`
-- `tests/blog/test_admin_import.py`
+- `tests/test_import_contract.py`
+- `tests/test_import_forms.py`
+- `tests/test_import_validation.py`
+- `tests/test_import_staging.py`
+- `tests/test_import_creation.py`
+- `tests/test_import_media.py`
+- `tests/test_admin_import.py`
+
+If you move these tests into a host project's app-specific suite, adapt the
+paths to that project's layout, such as `tests/blog/`.
 
 SQLite does not prove the row-lock concurrency path. PostgreSQL CI is the
 authoritative database boundary for concurrent confirmation behavior. A real

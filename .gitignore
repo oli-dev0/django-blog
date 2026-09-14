@@ -10,3 +10,5 @@ staticfiles/
 .env
 .env.*
 !.env.example
+private_blog_imports/
+_staged_blog_imports/

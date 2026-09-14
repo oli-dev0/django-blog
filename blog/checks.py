@@ -34,3 +34,33 @@ def check_blog_site_definitions(app_configs, **kwargs):
                     )
                 )
     return errors
+
+
+@register()
+def check_blog_import_storage(app_configs, **kwargs):
+    from django.core.exceptions import ImproperlyConfigured
+    from .storage import validate_import_storage_boundary
+
+    try:
+        validate_import_storage_boundary()
+    except ImproperlyConfigured as error:
+        return [Error(str(error), id='blog.E004')]
+    return []
+
+
+@register()
+def check_blog_internal_links(app_configs, **kwargs):
+    from django.conf import settings
+    from django.core.exceptions import ImproperlyConfigured
+    from django.urls import NoReverseMatch
+    from .internal_links import get_internal_link_destinations, resolve_internal_link
+
+    try:
+        destinations = get_internal_link_destinations()
+        # Historical defaults may refer to routes absent from a particular host.
+        if hasattr(settings, 'BLOG_INTERNAL_LINK_DESTINATIONS'):
+            for destination in destinations:
+                resolve_internal_link(destination.key, destination.allowed_site_slugs)
+    except (ImproperlyConfigured, NoReverseMatch) as error:
+        return [Error(str(error), id='blog.E005')]
+    return []

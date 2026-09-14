@@ -28,15 +28,11 @@
       }
     ],
     "publication_sites": [
-      "product_site"
+      "example"
     ],
-    "canonical_site": "product_site",
+    "canonical_site": "example",
     "featured_image": "hero",
-    "related_articles": [
-      {
-        "slug": "existing-related-article"
-      }
-    ],
+    "related_articles": [],
     "blocks": [
       {
         "type": "heading",
@@ -100,8 +96,8 @@
       },
       {
         "type": "internal_link",
-        "destination_key": "product-features",
-        "label": "Explore the product features",
+        "destination_key": "blog-home",
+        "label": "Browse all articles",
         "note": "An approved first-party destination."
       },
       {

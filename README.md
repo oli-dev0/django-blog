@@ -43,9 +43,15 @@ You don't need to understand the whole project at once.
 
 This repository contains the Blog part of a larger Django project. It isn't a complete website that you can run by itself.
 
-The original project provides shared settings, permissions, image checks, page templates, URLs, and support for publishing the same Blog on more than one website. If you want to reuse the code, copy `blog/` into your project as `apps/blog/` and adapt those connections to match your own setup.
+Follow the [single-site quick start](examples/host_integration/README.md): copy
+`blog/` to `apps/blog/`, copy the supplied site and image helpers to `apps/core/`,
+install the example dependency list, and merge the settings and URL wiring. Then
+run checks, migrations, static collection, and `createsuperuser`. The guide explains
+the first author, website, category, and article setup, plus frontend customization.
 
-You'll need Django, Pillow, Bleach, and jsonschema. You will also need to connect the app to your own settings, URLs, database, templates, and media storage before running migrations.
+The examples include every host helper consumed by Blog and work with ordinary
+Django Admin. Private imports live outside public media. Multi-site adaptation
+and Vanta styling are optional.
 
 For the exact integration details, see:
 
@@ -59,26 +65,25 @@ For the exact integration details, see:
 
 ## A note about testing
 
-The included tests came from the original Django project, so they need a compatible host project and settings to run. The code can still be read, studied, and adapted without that project.
-
-Once it is connected to a compatible Django project, the Django integration
-tests can be run with the host project's test command. Collect static files
-first when using manifest-backed storage:
+The disposable harness assembles the actual app and integration examples into a
+fresh Django project, without a private checkout or a persistent demo server:
 
 ```bash
-python manage.py collectstatic --noinput
-DJANGO_SETTINGS_MODULE=config.settings.local python manage.py test tests.blog
+python -m pip install -r examples/host_integration/requirements.txt
+python -m unittest tests.test_host_integration
 ```
 
-The standalone reference-frontend asset contracts do not need Django settings:
+It checks setup, migrations, static collection, ordinary Admin, publication and
+import privacy, image processing, reader routes, SEO, and storage boundaries.
+Standalone frontend asset contracts can run without Django settings:
 
 ```bash
 python -m unittest tests.test_reference_frontend_assets
 ```
 
-The request/response tests in `tests/test_reference_frontend.py` need the host
-project's settings, URL configuration, database, and compatible `apps.core`
-integration described above.
+Other extracted tests expect additional host routes, templates, site definitions,
+and sometimes PostgreSQL. See [test coverage](docs/tests-backend-web-api.md) for
+exact boundaries and browser verification results.
 
 ## Security and privacy
 
