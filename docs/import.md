@@ -239,4 +239,4 @@ paths to that project's layout, such as `tests/blog/`.
 SQLite does not prove the row-lock concurrency path. PostgreSQL CI is the
 authoritative database boundary for concurrent confirmation behavior. A real
 browser test for upload/review responsive and keyboard behavior is still a
-manual or future Playwright check.
+manual check.

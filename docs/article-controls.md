@@ -124,8 +124,7 @@ UV_CACHE_DIR=/tmp/django-blog-uv-cache uv run ruff check tests/blog/test_read_mo
 node --check apps/blog/static/blog/js/article.js
 ```
 
-No Playwright test exists for sharing, read mode, or printing. The Python tests
-do not prove an actual native share sheet, external-handler behavior, browser
+The Python tests do not prove an actual native share sheet, external-handler behavior, browser
 clicks, clipboard access, focus movement, scrolling, theme switching, native
 print-preview output, pagination, or rendered layout; those remain
 manual/browser verification surfaces.
